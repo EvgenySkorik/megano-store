@@ -1,0 +1,14 @@
+[project]
+name = "python-django-diploma"
+version = "0.1.0"
+description = "Add your description here"
+readme = "README.md"
+requires-python = ">=3.12"
+dependencies = [
+    "diploma-frontend",
+    "django>=6.0.4",
+    "setuptools>=82.0.1",
+]
+
+[tool.uv.sources]
+diploma-frontend = { path = "diploma-frontend/dist/diploma-frontend-0.6.tar.gz" }
