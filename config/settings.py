@@ -43,6 +43,7 @@ INSTALLED_APPS = [
 
     'users.apps.UsersConfig',
     'core.apps.CoreConfig',
+    'products.apps.ProductsConfig',
 ]
 
 MIDDLEWARE = [
