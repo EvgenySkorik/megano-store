@@ -1,11 +1,14 @@
 import json
 
-from django.contrib.auth import authenticate, login, logout
-from rest_framework.permissions import IsAuthenticated
+from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
+from rest_framework.decorators import parser_classes
+from rest_framework.parsers import JSONParser, FormParser, FileUploadParser, MultiPartParser
+from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer
+from core.models import Image
+from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer, PasswordSerializer
 
 
 def parse_request_data(request):
@@ -22,20 +25,24 @@ def parse_request_data(request):
 
 
 class SignUpView(APIView):
+    permission_classes = [AllowAny]
     def post(self, request):
         data = parse_request_data(request)
         serializer = SignUpSerializer(data=data)
 
         if serializer.is_valid():
             user = serializer.save()
+            login(request, user)
             return Response({'id': user.id, 'email': user.email}, status=200)
         return Response(serializer.errors, status=500)
 
 
 class SignInView(APIView):
+    permission_classes = [AllowAny]
+    parser_classes = [JSONParser]
+
     def post(self, request):
-        data = parse_request_data(request)
-        serializer = SignInSerializer(data=data)
+        serializer = SignInSerializer(data=request.data)
         if serializer.is_valid():
             email = serializer.validated_data['email']
             password = serializer.validated_data['password']
@@ -50,6 +57,7 @@ class SignInView(APIView):
 
 
 class SignOutView(APIView):
+    permission_classes = [IsAuthenticated]
     def post(self, request):
         logout(request)
         return Response({'message': 'Вы вышли'}, status=200)
@@ -57,13 +65,52 @@ class SignOutView(APIView):
 
 class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+
     def get(self, request):
         serializer = ProfileSerializer(request.user)
         return Response(serializer.data)
 
     def post(self, request):
-        print(request.data)
-        serializer = ProfileSerializer(request.user, data=request.data)
-        return {'ok': True, 'data': serializer.data}
+        serializer = ProfileSerializer(request.user, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data, status=200)
+        return Response(serializer.errors, status=500)
 
 
+class PasswordChangeView(APIView):
+    permission_classes = [IsAuthenticated]
+    parser_classes = [JSONParser]
+
+    def post(self, request):
+        serializer = PasswordSerializer(data=request.data, context={'request': request})
+        if serializer.is_valid():
+            new_password = serializer.validated_data['newPassword']
+            request.user.set_password(new_password)
+            request.user.save()
+            update_session_auth_hash(request, request.user)
+
+            return Response({'message': 'Пароль изменён'}, status=200)
+        return Response(serializer.errors, status=500)
+
+
+class AvatarChangeView(APIView):
+    permission_classes = [IsAuthenticated]
+    parser_classes = [MultiPartParser]
+
+    def post(self, request):
+        if request.FILES['avatar']:
+            avatar = request.FILES['avatar']
+            if avatar.size > 2 * 1024 * 1024:
+                return Response({'message': 'Файл слишком большой, нужно не более 2Мб'}, status=500)
+
+            img = Image.objects.create(
+                src=avatar,
+                alt=f'Avatar for {request.user.fullName}',
+            )
+
+            request.user.avatar = img
+            request.user.save()
+            return Response(status=200)
+        return Response(status=500)
