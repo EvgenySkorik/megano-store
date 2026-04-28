@@ -1,11 +1,11 @@
 import json
 
 from django.contrib.auth import authenticate, login, logout
-from django.http import HttpRequest
+from rest_framework.permissions import IsAuthenticated
 from rest_framework.views import APIView
 from rest_framework.response import Response
 
-from users.serializers import SignUpSerializer, SignInSerializer
+from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer
 
 
 def parse_request_data(request):
@@ -50,6 +50,20 @@ class SignInView(APIView):
 
 
 class SignOutView(APIView):
-    def post(self, request: HttpRequest):
+    def post(self, request):
         logout(request)
         return Response({'message': 'Вы вышли'}, status=200)
+
+
+class ProfileView(APIView):
+    permission_classes = [IsAuthenticated]
+    def get(self, request):
+        serializer = ProfileSerializer(request.user)
+        return Response(serializer.data)
+
+    def post(self, request):
+        print(request.data)
+        serializer = ProfileSerializer(request.user, data=request.data)
+        return {'ok': True, 'data': serializer.data}
+
+

@@ -24,3 +24,8 @@ class SignInSerializer(serializers.Serializer):
     username = serializers.EmailField(source='email')
     password = serializers.CharField(write_only=True)
 
+
+class ProfileSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = User
+        fields = ['fullName', 'email', 'phone', 'avatar']
