@@ -39,6 +39,7 @@ INSTALLED_APPS = [
     'django.contrib.staticfiles',
 
     'frontend',
+    'drf_spectacular',
 
     'users.apps.UsersConfig',
     'core.apps.CoreConfig',
@@ -127,3 +128,14 @@ MEDIA_ROOT = BASE_DIR / 'media'
 AUTH_USER_MODEL = 'users.User'
 
 APPEND_SLASH = False
+
+REST_FRAMEWORK = {
+    'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+
+}
+
+SPECTACULAR_SETTINGS = {
+    'TITLE': 'Megano Shop API',
+    'DESCRIPTION': 'Интернет-магазин',
+    'VERSION': '1.0.0',
+}

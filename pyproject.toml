@@ -9,6 +9,7 @@ dependencies = [
     "django>=6.0.4",
     "django-filter>=25.2",
     "djangorestframework>=3.17.1",
+    "drf-spectacular>=0.29.0",
     "pillow>=12.2.0",
     "setuptools>=82.0.1",
 ]

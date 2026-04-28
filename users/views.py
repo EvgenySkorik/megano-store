@@ -1,11 +1,11 @@
 import json
 
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
-from rest_framework.decorators import parser_classes
-from rest_framework.parsers import JSONParser, FormParser, FileUploadParser, MultiPartParser
+from rest_framework.parsers import JSONParser, MultiPartParser
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.views import APIView
 from rest_framework.response import Response
+from drf_spectacular.utils import extend_schema
 
 from core.models import Image
 from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer, PasswordSerializer
@@ -26,6 +26,8 @@ def parse_request_data(request):
 
 class SignUpView(APIView):
     permission_classes = [AllowAny]
+
+    @extend_schema(tags=['auth'])
     def post(self, request):
         data = parse_request_data(request)
         serializer = SignUpSerializer(data=data)
@@ -41,6 +43,7 @@ class SignInView(APIView):
     permission_classes = [AllowAny]
     parser_classes = [JSONParser]
 
+    @extend_schema(tags=['auth'])
     def post(self, request):
         serializer = SignInSerializer(data=request.data)
         if serializer.is_valid():
@@ -58,6 +61,8 @@ class SignInView(APIView):
 
 class SignOutView(APIView):
     permission_classes = [IsAuthenticated]
+
+    @extend_schema(tags=['auth'])
     def post(self, request):
         logout(request)
         return Response({'message': 'Вы вышли'}, status=200)
