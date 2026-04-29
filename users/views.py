@@ -41,11 +41,12 @@ class SignUpView(APIView):
 
 class SignInView(APIView):
     permission_classes = [AllowAny]
-    parser_classes = [JSONParser]
 
     @extend_schema(tags=['auth'])
     def post(self, request):
-        serializer = SignInSerializer(data=request.data)
+        print(request.data)
+        serializer = SignInSerializer(data=parse_request_data(request))
+
         if serializer.is_valid():
             email = serializer.validated_data['email']
             password = serializer.validated_data['password']
@@ -70,9 +71,9 @@ class SignOutView(APIView):
 
 class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
-    parser_classes = [JSONParser]
 
     def get(self, request):
+        print('TYTYTY', request.data)
         serializer = ProfileSerializer(request.user)
         return Response(serializer.data)
 
@@ -86,7 +87,6 @@ class ProfileView(APIView):
 
 class PasswordChangeView(APIView):
     permission_classes = [IsAuthenticated]
-    parser_classes = [JSONParser]
 
     def post(self, request):
         serializer = PasswordSerializer(data=request.data, context={'request': request})
@@ -102,7 +102,6 @@ class PasswordChangeView(APIView):
 
 class AvatarChangeView(APIView):
     permission_classes = [IsAuthenticated]
-    parser_classes = [MultiPartParser]
 
     def post(self, request):
         if request.FILES['avatar']:

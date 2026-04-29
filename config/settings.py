@@ -40,6 +40,7 @@ INSTALLED_APPS = [
 
     'frontend',
     'drf_spectacular',
+    'common',
 
     'users.apps.UsersConfig',
     'core.apps.CoreConfig',
@@ -128,11 +129,15 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 AUTH_USER_MODEL = 'users.User'
 
-APPEND_SLASH = False
+APPEND_SLASH = True
 
 REST_FRAMEWORK = {
+    'DEFAULT_PARSER_CLASSES': [
+            'rest_framework.parsers.JSONParser',
+            'rest_framework.parsers.FormParser',
+            'rest_framework.parsers.MultiPartParser',
+        ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
-
 }
 
 SPECTACULAR_SETTINGS = {
