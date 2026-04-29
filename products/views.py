@@ -1,17 +1,24 @@
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
+from rest_framework.generics import ListAPIView, RetrieveAPIView
 
-from products.models import Category
-from products.serializers import CategorySerializer
+from products.models import Category, Product
+from products.serializers import CategorySerializer, ProductDetailSerializer
 
 
-class CategoryListView(APIView):
+class CategoryListView(ListAPIView):
+    queryset = Category.objects.filter(parent=None).prefetch_related('subcategories')
+    serializer_class = CategorySerializer
     permission_classes = [AllowAny]
 
-    def get(self, request):
-        categories = Category.objects.filter(parent=None).all()
-        # categories = Category.objects.rela
-        serializer = CategorySerializer(categories, many=True)
-        print(serializer.data)
-        return Response(serializer.data)
+
+
+class ProductDetailView(RetrieveAPIView):
+    queryset = (
+        Product.objects
+        .select_related('category')
+        .prefetch_related('images', 'tags')
+    )
+    serializer_class = ProductDetailSerializer
+    permission_classes = [AllowAny]

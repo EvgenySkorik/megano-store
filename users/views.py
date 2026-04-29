@@ -73,7 +73,6 @@ class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
 
     def get(self, request):
-        print('TYTYTY', request.data)
         serializer = ProfileSerializer(request.user)
         return Response(serializer.data)
 

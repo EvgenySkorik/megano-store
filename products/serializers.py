@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from products.models import Category
+from products.models import Category, Product
 from users.serializers import ImageSerializer
 
 
@@ -19,6 +19,12 @@ class CategorySerializer(serializers.ModelSerializer):
 
     def get_subcategories(self, obj):
         return CategorySerializer(obj.subcategories.all(), many=True).data
+
+
+class ProductDetailSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Product
+        fields = '__all__'
 
 
 
