@@ -40,18 +40,19 @@ class Tag(models.Model):
         return self.name
 
 class Product(models.Model):
-    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products')
-    price = models.DecimalField(decimal_places=2, max_digits=20)
-    count = models.PositiveIntegerField(default=0)
-    date = models.DateTimeField(auto_now_add=True)
-    title = models.CharField(max_length=100)
-    description = models.TextField(blank=True, null=True)
-    fullDescription = models.TextField(blank=True, null=True)
-    freeDelivery = models.BooleanField(default=False)
-    images = models.ManyToManyField(Image, blank=True, related_name='product_images')
-    tags = models.ManyToManyField(Tag, blank=True, related_name='product_tags')
-    is_limited = models.BooleanField(default=False, db_index=True)
-    sort_index = models.PositiveIntegerField(default=0, db_index=True)
+    category = models.ForeignKey(Category, on_delete=models.CASCADE, related_name='products', verbose_name='Категория')
+    price = models.DecimalField(decimal_places=2, max_digits=20, verbose_name='Цена')
+    count = models.PositiveIntegerField(default=0, verbose_name='Имеющееся количество')
+    date = models.DateTimeField(auto_now_add=True, verbose_name='Дата')
+    title = models.CharField(max_length=100, verbose_name='Наименование')
+    description = models.TextField(blank=True, null=True, verbose_name='Описание')
+    fullDescription = models.TextField(blank=True, null=True, verbose_name='Подробное описание')
+    freeDelivery = models.BooleanField(default=False, verbose_name='Бесплатная доставка')
+    images = models.ManyToManyField(Image, blank=True, related_name='product_images', verbose_name='Изображения')
+    tags = models.ManyToManyField(Tag, blank=True, related_name='product_tags', verbose_name='Тег')
+    is_limited = models.BooleanField(default=False, db_index=True, verbose_name='Лимитированная')
+    sort_index = models.PositiveIntegerField(default=0, db_index=True, verbose_name='Индекс сортировки')
+    purchase_count = models.PositiveIntegerField(default=0, verbose_name='Количество покупок')
 
 
     class Meta:

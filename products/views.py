@@ -4,7 +4,7 @@ from rest_framework.views import APIView
 from rest_framework.generics import ListAPIView, RetrieveAPIView
 
 from products.models import Category, Product
-from products.serializers import CategorySerializer, ProductDetailSerializer
+from products.serializers import CategorySerializer, ProductDetailSerializer, ProductPopularSerializer
 
 
 class CategoryListView(ListAPIView):
@@ -21,4 +21,14 @@ class ProductDetailView(RetrieveAPIView):
         .prefetch_related('images', 'tags')
     )
     serializer_class = ProductDetailSerializer
+    permission_classes = [AllowAny]
+
+class ProductPopularView(ListAPIView):
+    queryset = (
+        Product.objects
+        .select_related('category')
+        .prefetch_related('images', 'tags')
+        .order_by('sort_index', '-purchase_count')[:8]
+    )
+    serializer_class = ProductPopularSerializer
     permission_classes = [AllowAny]
