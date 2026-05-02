@@ -32,3 +32,15 @@ class ProductPopularView(ListAPIView):
     )
     serializer_class = ProductPopularSerializer
     permission_classes = [AllowAny]
+
+class ProductLimitedView(ListAPIView):
+    queryset = (
+        Product.objects
+        .filter(is_limited=True)
+        .select_related('category')
+        .prefetch_related('images', 'tags')
+        .order_by('sort_index')[:16]
+    )
+    serializer_class = ProductPopularSerializer
+    permission_classes = [AllowAny]
+
