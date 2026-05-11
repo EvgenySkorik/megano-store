@@ -13,7 +13,6 @@ class CategoryListView(ListAPIView):
     permission_classes = [AllowAny]
 
 
-
 class ProductDetailView(RetrieveAPIView):
     queryset = (
         Product.objects
@@ -22,6 +21,7 @@ class ProductDetailView(RetrieveAPIView):
     )
     serializer_class = ProductDetailSerializer
     permission_classes = [AllowAny]
+
 
 class ProductPopularView(ListAPIView):
     queryset = (
@@ -33,6 +33,7 @@ class ProductPopularView(ListAPIView):
     serializer_class = ProductPopularSerializer
     permission_classes = [AllowAny]
 
+
 class ProductLimitedView(ListAPIView):
     queryset = (
         Product.objects
@@ -43,4 +44,17 @@ class ProductLimitedView(ListAPIView):
     )
     serializer_class = ProductPopularSerializer
     permission_classes = [AllowAny]
+
+
+class ProductBannerView(ListAPIView):
+    queryset = (
+        Product.objects
+        .filter(is_banner=True)
+        .select_related('category')
+        .prefetch_related('images', 'tags')
+        .order_by('sort_index')[:16]
+    )
+    serializer_class = ProductPopularSerializer
+    permission_classes = [AllowAny]
+
 

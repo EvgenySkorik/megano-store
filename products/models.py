@@ -53,7 +53,7 @@ class Product(models.Model):
     is_limited = models.BooleanField(default=False, db_index=True, verbose_name='Лимитированная')
     sort_index = models.PositiveIntegerField(default=0, db_index=True, verbose_name='Индекс сортировки')
     purchase_count = models.PositiveIntegerField(default=0, verbose_name='Количество покупок')
-
+    is_banner = models.BooleanField(default=False, db_index=True, verbose_name='Баннер')
 
     class Meta:
         verbose_name = 'Продукт'
