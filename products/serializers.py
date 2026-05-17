@@ -34,7 +34,10 @@ class ProductDetailSerializer(serializers.ModelSerializer):
           'images', 'tags', 'reviews', 'rating']
 
     def get_images(self, obj):
-        return ImageSerializer(obj.images.all(), many=True).data
+        images = obj.images.all()
+        if images.exists():
+            return ImageSerializer(images, many=True).data
+        return [{'src': '', 'alt': ''}]
 
     def get_tags(self, obj):
         tags_list = obj.tags.all().values_list('name', flat=True)
