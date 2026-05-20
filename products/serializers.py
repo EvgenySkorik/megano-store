@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from products.models import Category, Product, Tag
+from products.models import Category, Product, Tag, Review
 from users.serializers import ImageSerializer
 
 
@@ -44,10 +44,16 @@ class ProductDetailSerializer(serializers.ModelSerializer):
         return tags_list
 
     def get_reviews(self, obj):
+        reviews = obj.reviews.all()
+        if reviews.exists():
+            return ReviewSerializer(reviews, many=True).data
         return []
 
     def get_rating(self, obj):
-        return 0
+        reviews = obj.reviews.all()
+        if reviews.exists():
+            return round(sum(r.rate for r in reviews) / reviews.count(), 1)
+        return 0.0
 
 
 class TagSerializer(serializers.ModelSerializer):
@@ -77,3 +83,9 @@ class ProductPopularSerializer(serializers.ModelSerializer):
 
     def get_rating(self, obj):
         return 0.0
+
+class ReviewSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Review
+        fields = ['author', 'email', 'text', 'rate', 'date']
+        read_only_fields = ['date']

@@ -38,7 +38,7 @@ class BasketView(APIView):
         serializer = BasketCreateSerializer(data=request.data)
         if not serializer.is_valid():
             return Response(serializer.errors, status=400)
-        print(serializer.validated_data)
+
         product_id, count = serializer.validated_data['id'], serializer.validated_data['count']
 
         product = get_object_or_404(Product, id=product_id)
