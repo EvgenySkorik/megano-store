@@ -48,6 +48,7 @@ INSTALLED_APPS = [
     'core.apps.CoreConfig',
     'products.apps.ProductsConfig',
     'basket.apps.BasketConfig',
+    'orders.apps.OrdersConfig',
 ]
 
 MIDDLEWARE = [

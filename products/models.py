@@ -50,7 +50,7 @@ class Product(models.Model):
     fullDescription = models.TextField(blank=True, null=True, verbose_name='Подробное описание')
     freeDelivery = models.BooleanField(default=False, verbose_name='Бесплатная доставка')
     images = models.ManyToManyField(Image, blank=True, related_name='product_images', verbose_name='Изображения')
-    tags = models.ManyToManyField(Tag, blank=True, related_name='product_tags', verbose_name='Тег')
+    tags = models.ManyToManyField(Tag, blank=True, related_name='product_tags', verbose_name='Теги')
     is_limited = models.BooleanField(default=False, db_index=True, verbose_name='Лимитированная')
     sort_index = models.PositiveIntegerField(default=0, db_index=True, verbose_name='Индекс сортировки')
     purchase_count = models.PositiveIntegerField(default=0, verbose_name='Количество покупок')
