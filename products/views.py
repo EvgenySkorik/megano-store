@@ -1,10 +1,15 @@
+from rest_framework.filters import OrderingFilter
+from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 from rest_framework.generics import ListAPIView, RetrieveAPIView, get_object_or_404
 
-from products.models import Category, Product
-from products.serializers import CategorySerializer, ProductDetailSerializer, ProductPopularSerializer, ReviewSerializer
+from products.filters import filter_catalog_queryset
+from products.models import Category, Product, Tag
+from products.paginations import CatalogPagination
+from products.serializers import CategorySerializer, ProductDetailSerializer, ProductShortSerializer, \
+    ReviewSerializer, TagSerializer
 
 
 class CategoryListView(ListAPIView):
@@ -30,7 +35,7 @@ class ProductPopularView(ListAPIView):
         .prefetch_related('images', 'tags')
         .order_by('sort_index', '-purchase_count')[:8]
     )
-    serializer_class = ProductPopularSerializer
+    serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
 
 
@@ -42,7 +47,7 @@ class ProductLimitedView(ListAPIView):
         .prefetch_related('images', 'tags')
         .order_by('sort_index')[:16]
     )
-    serializer_class = ProductPopularSerializer
+    serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
 
 
@@ -54,7 +59,7 @@ class ProductBannerView(ListAPIView):
         .prefetch_related('images', 'tags')
         .order_by('sort_index')[:16]
     )
-    serializer_class = ProductPopularSerializer
+    serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
 
 
@@ -71,3 +76,34 @@ class ReviewCreateView(APIView):
         return Response(serializer.errors, status=500)
 
 
+class CatalogView(ListAPIView):
+    queryset = (
+        Product.objects
+        .select_related('category')
+        .prefetch_related('images', 'tags')
+        .all()
+    )
+    serializer_class = ProductShortSerializer
+    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    ordering_fields = ['rating', 'price', 'reviews', 'date']
+    ordering = ['-date']
+    pagination_class = CatalogPagination
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        queryset = super().get_queryset()
+        return filter_catalog_queryset(queryset, self.request.query_params)
+
+
+class TagsView(APIView):
+    permission_classes = [AllowAny]
+
+    def get(self, request):
+        category_id = request.query_params.get('category')
+        if category_id:
+            tags = Tag.objects.filter(category_id=category_id)
+        else:
+            tags = Tag.objects.all()
+
+        serializer = TagSerializer(tags, many=True)
+        return Response(serializer.data)

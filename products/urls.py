@@ -9,6 +9,8 @@ urlpatterns = [
     path('products/popular/', ProductPopularView.as_view(), name='products-popular'),
     path('products/limited/', ProductLimitedView.as_view(), name='products-limited'),
     path('banners/', ProductBannerView.as_view(), name='products-banners'),
+    path('catalog/', CatalogView.as_view(), name='catalog'),
+    path('tags/', TagsView.as_view(), name='tags'),
     # path('...', ..., name='...'),
     # path('...', ..., name='...'),
 

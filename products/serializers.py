@@ -61,7 +61,7 @@ class TagSerializer(serializers.ModelSerializer):
         model = Tag
         fields = ['id', 'name']
 
-class ProductPopularSerializer(serializers.ModelSerializer):
+class ProductShortSerializer(serializers.ModelSerializer):
     tags = serializers.SerializerMethodField()
     images = serializers.SerializerMethodField()
     reviews = serializers.SerializerMethodField()
@@ -76,12 +76,18 @@ class ProductPopularSerializer(serializers.ModelSerializer):
         return TagSerializer(obj.tags.all(), many=True).data
 
     def get_images(self, obj):
-        return ImageSerializer(obj.images.all(), many=True).data
+        images = obj.images.all()
+        if images.exists():
+            return ImageSerializer(images, many=True).data
+        return [{'src': '', 'alt': ''}]
 
     def get_reviews(self, obj):
-        return 0
+        return obj.reviews.count()
 
     def get_rating(self, obj):
+        reviews = obj.reviews.all()
+        if reviews.exists():
+            return round(sum(r.rate for r in reviews) / reviews.count(), 1)
         return 0.0
 
 class ReviewSerializer(serializers.ModelSerializer):

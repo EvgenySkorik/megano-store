@@ -1,7 +1,7 @@
 from rest_framework import serializers
 
 from basket.models import Basket
-from products.serializers import ProductPopularSerializer
+from products.serializers import ProductShortSerializer
 
 
 class BasketSerializer(serializers.ModelSerializer):
@@ -10,7 +10,7 @@ class BasketSerializer(serializers.ModelSerializer):
         fields = ['id', 'product', 'count']
 
     def to_representation(self, instance):
-        data = ProductPopularSerializer(instance.product).data
+        data = ProductShortSerializer(instance.product).data
         data['count'] = instance.count
         data['id'] = instance.product.id
 

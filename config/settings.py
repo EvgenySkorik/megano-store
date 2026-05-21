@@ -38,8 +38,10 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
 
+    'rest_framework',
     'frontend',
     'drf_spectacular',
+    'django_filters',
     'common',
 
     'users.apps.UsersConfig',
@@ -139,6 +141,9 @@ REST_FRAMEWORK = {
             'rest_framework.parsers.MultiPartParser',
         ],
     'DEFAULT_SCHEMA_CLASS': 'drf_spectacular.openapi.AutoSchema',
+    'DEFAULT_FILTER_BACKENDS': [
+            'django_filters.rest_framework.DjangoFilterBackend',
+        ],
 }
 
 SPECTACULAR_SETTINGS = {
