@@ -57,8 +57,8 @@ class Product(models.Model):
     is_banner = models.BooleanField(default=False, db_index=True, verbose_name='Баннер')
 
     class Meta:
-        verbose_name = 'Продукт'
-        verbose_name_plural = 'Продукты'
+        verbose_name = 'Товар'
+        verbose_name_plural = 'Товары'
 
     def __str__(self):
         return self.title
