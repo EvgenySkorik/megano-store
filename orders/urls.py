@@ -4,10 +4,8 @@ from .views import *
 
 urlpatterns = [
 
-    path('orders/', OrderCreateView.as_view(), name='order-create'),
-    path('orders', OrderCreateView.as_view()),
-    path('orders/', OrderHistoryView.as_view(), name='order-history'),
-    path('orders', OrderHistoryView.as_view()),
+    path('orders/', OrderListView.as_view(), name='orders'),
+    path('orders', OrderListView.as_view()),
     path('order/<int:pk>/', OrderDetailView.as_view(), name='order-detail'),
     path('order/<int:pk>', OrderDetailView.as_view()),
     path('payment/<int:pk>/', PaymentView.as_view(), name='payment'),

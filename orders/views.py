@@ -9,7 +9,7 @@ from orders.serializers import OrderCreateSerializer, OrderDetailSerializer
 from orders.validations import validate_payment_number, process_payment
 
 
-class OrderCreateView(APIView):
+class OrderListView(APIView):
     permission_classes = [AllowAny]
 
     def _get_basket_queryset(self, request):
@@ -21,6 +21,13 @@ class OrderCreateView(APIView):
                 request.session.create()
                 key = request.session.session_key
             return Basket.objects.filter(guest_session_key=key)
+
+    def get(self, request):
+        if not request.user.is_authenticated:
+            return Response({'error': 'Требуется авторизация'}, status=401)
+        orders = Order.objects.filter(user=request.user).prefetch_related('products__product').order_by('-createdAt')
+        serializer = OrderDetailSerializer(orders, many=True)
+        return Response(serializer.data)
 
     def post(self, request):
         order = Order.objects.create(
@@ -85,15 +92,3 @@ class PaymentView(APIView):
 
         return Response({'orderId': order.id, 'status': order.status}, status=200)
 
-
-class OrderHistoryView(ListAPIView):
-    serializer_class = OrderDetailSerializer
-    permission_classes = [IsAuthenticated]
-
-    def get_queryset(self):
-        return (
-            Order.objects
-            .filter(user=self.request.user)
-            .prefetch_related('products__product')
-            .order_by('-createdAt')
-        )
