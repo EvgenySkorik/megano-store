@@ -1,3 +1,4 @@
+from drf_spectacular.utils import extend_schema
 from rest_framework.generics import RetrieveAPIView, get_object_or_404, ListAPIView
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
@@ -22,6 +23,7 @@ class OrderListView(APIView):
                 key = request.session.session_key
             return Basket.objects.filter(guest_session_key=key)
 
+    @extend_schema(tags=['order'])
     def get(self, request):
         if not request.user.is_authenticated:
             return Response({'error': 'Требуется авторизация'}, status=401)
@@ -29,6 +31,7 @@ class OrderListView(APIView):
         serializer = OrderDetailSerializer(orders, many=True)
         return Response(serializer.data)
 
+    @extend_schema(tags=['order'])
     def post(self, request):
         order = Order.objects.create(
             user=request.user if request.user.is_authenticated else None,
@@ -57,6 +60,7 @@ class OrderListView(APIView):
 class OrderDetailView(APIView):
     permission_classes = [AllowAny]
 
+    @extend_schema(tags=['order'])
     def get(self, request, pk):
         order = get_object_or_404(
             Order.objects.prefetch_related('products__product'),
@@ -65,6 +69,7 @@ class OrderDetailView(APIView):
         serializer = OrderDetailSerializer(order)
         return Response(serializer.data)
 
+    @extend_schema(tags=['order'])
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk)
 

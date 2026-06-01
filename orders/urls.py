@@ -10,6 +10,5 @@ urlpatterns = [
     path('order/<int:pk>', OrderDetailView.as_view()),
     path('payment/<int:pk>/', PaymentView.as_view(), name='payment'),
     path('payment/<int:pk>', PaymentView.as_view()),
-    # path('orders/', ProfileView.as_view(), name='create_order'),
 
 ]

@@ -1,5 +1,6 @@
 from datetime import date
 
+from drf_spectacular.utils import extend_schema
 from rest_framework.filters import OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -18,6 +19,10 @@ class CategoryListView(ListAPIView):
     queryset = Category.objects.filter(parent=None).prefetch_related('subcategories')
     serializer_class = CategorySerializer
     permission_classes = [AllowAny]
+
+    @extend_schema(tags=['catalog'])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
 
 
 class ProductDetailView(RetrieveAPIView):
@@ -40,6 +45,10 @@ class ProductPopularView(ListAPIView):
     serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
 
+    @extend_schema(tags=['catalog'])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
 
 class ProductLimitedView(ListAPIView):
     queryset = (
@@ -52,6 +61,10 @@ class ProductLimitedView(ListAPIView):
     serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
 
+    @extend_schema(tags=['catalog'])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
+
 
 class ProductBannerView(ListAPIView):
     queryset = (
@@ -63,6 +76,10 @@ class ProductBannerView(ListAPIView):
     )
     serializer_class = ProductShortSerializer
     permission_classes = [AllowAny]
+
+    @extend_schema(tags=['catalog'])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
 
 
 class ReviewCreateView(APIView):
@@ -131,3 +148,7 @@ class SaleListView(ListAPIView):
             dateFrom__lte=today,
             dateTo__gte=today
         ).select_related('product').prefetch_related('product__images')
+
+    @extend_schema(tags=['catalog'])
+    def get(self, request, *args, **kwargs):
+        return super().get(request, *args, **kwargs)
