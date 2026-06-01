@@ -1,5 +1,5 @@
 from django.contrib import admin
-from .models import Category, Tag, Product, Review, Image
+from .models import Category, Tag, Product, Review, Image, Sale
 
 
 @admin.register(Category)
@@ -31,3 +31,10 @@ class ReviewAdmin(admin.ModelAdmin):
 @admin.register(Image)
 class ImageAdmin(admin.ModelAdmin):
     list_display = ['alt', 'src']
+
+
+@admin.register(Sale)
+class SaleAdmin(admin.ModelAdmin):
+    list_display = ['product', 'salePrice', 'dateFrom', 'dateTo']
+    list_filter = ['dateFrom', 'dateTo']
+    search_fields = ['product__title']

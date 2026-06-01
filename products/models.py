@@ -79,3 +79,14 @@ class Review(models.Model):
 
     def __str__(self):
         return f'{self.author} - {self.product.title} - {self.date}'
+
+
+class Sale(models.Model):
+    product = models.ForeignKey(Product, on_delete=models.CASCADE, related_name='sales')
+    salePrice = models.DecimalField(max_digits=20, decimal_places=2, verbose_name='Цена со скидкой')
+    dateFrom = models.DateField(verbose_name='Дата начала')
+    dateTo = models.DateField(verbose_name='Дата окончания')
+
+    class Meta:
+        verbose_name = 'Скидка'
+        verbose_name_plural = 'Скидки'

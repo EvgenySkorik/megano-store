@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from products.models import Category, Product, Tag, Review
+from products.models import Category, Product, Tag, Review, Sale
 from users.serializers import ImageSerializer
 
 
@@ -91,7 +91,22 @@ class ProductShortSerializer(serializers.ModelSerializer):
         return 0.0
 
 class ReviewSerializer(serializers.ModelSerializer):
+    date = serializers.DateTimeField(format='%Y-%m-%d %H:%M', read_only=True)
+
     class Meta:
         model = Review
         fields = ['author', 'email', 'text', 'rate', 'date']
-        read_only_fields = ['date']
+
+
+class SaleSerializer(serializers.ModelSerializer):
+    id = serializers.IntegerField(source='product.id')
+    title = serializers.CharField(source='product.title')
+    images = serializers.SerializerMethodField()
+    price = serializers.DecimalField(source='product.price', max_digits=20, decimal_places=2)
+
+    class Meta:
+        model = Sale
+        fields = ['id', 'price', 'salePrice', 'dateFrom', 'dateTo', 'title', 'images']
+
+    def get_images(self, obj):
+        return ImageSerializer(obj.product.images.all(), many=True).data

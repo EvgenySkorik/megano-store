@@ -1,3 +1,5 @@
+from datetime import date
+
 from rest_framework.filters import OrderingFilter
 from django_filters.rest_framework import DjangoFilterBackend
 from rest_framework.permissions import IsAuthenticated, AllowAny
@@ -6,10 +8,10 @@ from rest_framework.views import APIView
 from rest_framework.generics import ListAPIView, RetrieveAPIView, get_object_or_404
 
 from products.filters import filter_catalog_queryset
-from products.models import Category, Product, Tag
+from products.models import Category, Product, Tag, Sale
 from products.paginations import CatalogPagination
 from products.serializers import CategorySerializer, ProductDetailSerializer, ProductShortSerializer, \
-    ReviewSerializer, TagSerializer
+    ReviewSerializer, TagSerializer, SaleSerializer
 
 
 class CategoryListView(ListAPIView):
@@ -68,7 +70,16 @@ class ReviewCreateView(APIView):
 
     def post(self, request, pk):
         product = get_object_or_404(Product, pk=pk)
-        serializer = ReviewSerializer(data=request.data)
+        if request.user.is_authenticated:
+            data = request.data.copy()
+            if not data.get('author'):
+                data['author'] = request.user.fullName or request.user.email
+            if not data.get('email'):
+                data['email'] = request.user.email
+        else:
+            data = request.data
+
+        serializer = ReviewSerializer(data=data)
         if serializer.is_valid():
             serializer.save(product=product)
             reviews = product.reviews.all()
@@ -107,3 +118,16 @@ class TagsView(APIView):
 
         serializer = TagSerializer(tags, many=True)
         return Response(serializer.data)
+
+
+class SaleListView(ListAPIView):
+    serializer_class = SaleSerializer
+    pagination_class = CatalogPagination
+    permission_classes = [AllowAny]
+
+    def get_queryset(self):
+        today = date.today()
+        return Sale.objects.filter(
+            dateFrom__lte=today,
+            dateTo__gte=today
+        ).select_related('product').prefetch_related('product__images')
