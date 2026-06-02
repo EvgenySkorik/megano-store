@@ -7,6 +7,7 @@ from rest_framework.views import APIView
 from rest_framework.response import Response
 from drf_spectacular.utils import extend_schema
 
+from basket.models import Basket
 from core.models import Image
 from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer, PasswordSerializer
 
@@ -44,7 +45,6 @@ class SignInView(APIView):
 
     @extend_schema(tags=['auth'])
     def post(self, request):
-        print(request.data)
         serializer = SignInSerializer(data=parse_request_data(request))
 
         if serializer.is_valid():
@@ -52,7 +52,20 @@ class SignInView(APIView):
             password = serializer.validated_data['password']
             user = authenticate(request, email=email, password=password)
             if user is not None:
+                old_key = request.session.session_key
                 login(request, user)
+
+                if old_key:
+                    guest_basket = Basket.objects.filter(guest_session_key=old_key)
+                    for item in guest_basket:
+                        existing = Basket.objects.filter(user=user, product=item.product).first()
+                        if existing:
+                            existing.count += item.count
+                            existing.save()
+                        else:
+                            item.user = user
+                            item.guest_session_key = None
+                            item.save()
                 return Response({'id': user.id, 'email': user.email}, status=200)
             else:
                 return Response({'error': 'Неверный email или пароль'}, status=500)

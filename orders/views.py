@@ -33,13 +33,21 @@ class OrderListView(APIView):
 
     @extend_schema(tags=['order'])
     def post(self, request):
+        basket_items = self._get_basket_queryset(request)
+
+        for item in basket_items:
+            if item.count > item.product.count:
+                return Response(
+                    {'error': f'Товара {item.product.title} недостаточно. Доступно: {item.product.count}'},
+                    status=400
+                )
+
+        total = sum(item.product.price * item.count for item in basket_items)
         order = Order.objects.create(
             user=request.user if request.user.is_authenticated else None,
-            totalCost=0
+            totalCost=total
         )
 
-        total = 0
-        basket_items = self._get_basket_queryset(request)
         for item in basket_items:
             OrderItem.objects.create(
                 order=order,
@@ -47,13 +55,10 @@ class OrderListView(APIView):
                 count=item.count,
                 price=item.product.price
             )
-            total += item.product.price * item.count
-
-        order.totalCost = total
-        order.save()
+            item.product.count -= item.count
+            item.product.save()
 
         basket_items.delete()
-
         return Response({'orderId': order.id}, status=200)
 
 
