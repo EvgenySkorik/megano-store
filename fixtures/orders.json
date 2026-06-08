@@ -1,0 +1,70 @@
+[
+{
+  "model": "orders.order",
+  "pk": 1,
+  "fields": {
+    "user": 4,
+    "fullName": "Evgeniy",
+    "email": "es@cstmarket.ru",
+    "phone": "89263653444",
+    "deliveryType": "ordinary",
+    "paymentType": "online",
+    "totalCost": "17320.00",
+    "status": "paid",
+    "city": "Москва",
+    "address": "Тульская 21 к.3",
+    "comment": "",
+    "error_text": "",
+    "createdAt": "2026-06-08T14:02:16.548Z"
+  }
+},
+{
+  "model": "orders.order",
+  "pk": 2,
+  "fields": {
+    "user": null,
+    "fullName": "Петров В.В.",
+    "email": "user2@test.com",
+    "phone": "5555555",
+    "deliveryType": "free",
+    "paymentType": "online",
+    "totalCost": "300.00",
+    "status": "paid",
+    "city": "Тула",
+    "address": "Строительная 24 п. 6",
+    "comment": "",
+    "error_text": "",
+    "createdAt": "2026-06-08T14:04:50.767Z"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 1,
+  "fields": {
+    "order": 1,
+    "product": 1,
+    "count": 2,
+    "price": "4950.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 2,
+  "fields": {
+    "order": 1,
+    "product": 4,
+    "count": 1,
+    "price": "7420.00"
+  }
+},
+{
+  "model": "orders.orderitem",
+  "pk": 3,
+  "fields": {
+    "order": 2,
+    "product": 7,
+    "count": 1,
+    "price": "300.00"
+  }
+}
+]

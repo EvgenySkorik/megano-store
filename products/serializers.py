@@ -40,8 +40,7 @@ class ProductDetailSerializer(serializers.ModelSerializer):
         return [{'src': '', 'alt': ''}]
 
     def get_tags(self, obj):
-        tags_list = obj.tags.all().values_list('name', flat=True)
-        return tags_list
+        return TagSerializer(obj.tags.all(), many=True).data
 
     def get_reviews(self, obj):
         reviews = obj.reviews.all()

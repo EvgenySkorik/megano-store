@@ -1,0 +1,388 @@
+[
+{
+  "model": "products.category",
+  "pk": 1,
+  "fields": {
+    "title": "Спорткары",
+    "image": 2,
+    "parent": null
+  }
+},
+{
+  "model": "products.category",
+  "pk": 2,
+  "fields": {
+    "title": "Макларен",
+    "image": 1,
+    "parent": 1
+  }
+},
+{
+  "model": "products.category",
+  "pk": 3,
+  "fields": {
+    "title": "Porshe",
+    "image": 4,
+    "parent": 1
+  }
+},
+{
+  "model": "products.category",
+  "pk": 4,
+  "fields": {
+    "title": "ROSSA Российский",
+    "image": 8,
+    "parent": 1
+  }
+},
+{
+  "model": "products.category",
+  "pk": 5,
+  "fields": {
+    "title": "Колесницы",
+    "image": 12,
+    "parent": null
+  }
+},
+{
+  "model": "products.category",
+  "pk": 6,
+  "fields": {
+    "title": "Ferrari",
+    "image": 16,
+    "parent": 1
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 1,
+  "fields": {
+    "name": "Гоночные",
+    "category": 1
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 2,
+  "fields": {
+    "name": "Премиум",
+    "category": 1
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 3,
+  "fields": {
+    "name": "Лимитированные",
+    "category": 1
+  }
+},
+{
+  "model": "products.tag",
+  "pk": 4,
+  "fields": {
+    "name": "Рабочие",
+    "category": 5
+  }
+},
+{
+  "model": "products.product",
+  "pk": 1,
+  "fields": {
+    "category": 2,
+    "price": "4950.00",
+    "count": 10,
+    "date": "2026-05-29T19:06:02.145Z",
+    "title": "Макларен Ф1",
+    "description": "Очень классная оранжевая",
+    "fullDescription": "Очень классная оранжевая ....",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      1
+    ],
+    "tags": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 2,
+  "fields": {
+    "category": 2,
+    "price": "4830.00",
+    "count": 2,
+    "date": "2026-05-29T19:12:59.417Z",
+    "title": "McLaren MCL35",
+    "description": "по мотивам и в честь болида F1 \"McLaren MCL35\"",
+    "fullDescription": "Автомобиль выпущен по мотивам и в честь болида F1 \"McLaren MCL35\", также цветовое сочетание данного автомобиля было полностью скопировано на гиперкаре Red Bull RB17.\r\nОдин из 150 автобилей McLaren 765LT Spider от подразделения Mclaren Special Operations (MSO Bespoke)",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      3
+    ],
+    "tags": []
+  }
+},
+{
+  "model": "products.product",
+  "pk": 3,
+  "fields": {
+    "category": 3,
+    "price": "7600.00",
+    "count": 1,
+    "date": "2026-05-29T19:19:49.096Z",
+    "title": "Porsche 911 GT3 R",
+    "description": "Гоночная серия GT3 вызывает ожесточенные споры: сильно переработанные версии дорожных спортивных автомобилей ездят на трассах по всему миру.",
+    "fullDescription": "Porsche установил амортизаторы KW на каждом повороте и утверждает, что некоторые технологии подвески автомобиля заимствованы у 911 RSR, который участвует в гонках в классе выше GTE.",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      5
+    ],
+    "tags": [
+      1,
+      3
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 4,
+  "fields": {
+    "category": 3,
+    "price": "7420.00",
+    "count": 2,
+    "date": "2026-05-29T19:23:31.668Z",
+    "title": "Porsche Debuts the 963 RSP",
+    "description": "Porsche Debuts the 963 RSP, a Racer for the Street Porsche (Porsche)",
+    "fullDescription": "Porsche Debuts the 963 RSP - There are important Porsche customers, and then there's Roger Penske, the 88-year-old billionaire owner of the Team Penske racing empire. When you're Penske and you say you want a 963 hybrid Le Mans race car that can be driven on the street, Porsche makes it happen, hence the new 963 RSP. Most track-rat Porsches are street cars that get the racing treatment—911 GT2 RS and the like—but the 963 RSP is the opposite. This is a lightly domesticated race car, 10,000-rpm V-8 and all.",
+    "freeDelivery": false,
+    "is_limited": true,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      6,
+      7
+    ],
+    "tags": []
+  }
+},
+{
+  "model": "products.product",
+  "pk": 5,
+  "fields": {
+    "category": 4,
+    "price": "8000.00",
+    "count": 2,
+    "date": "2026-05-29T19:32:46.322Z",
+    "title": "Rossa Touristo",
+    "description": "Rossa Touristo",
+    "fullDescription": "Все внешние панели сделаны из углепластика. Крышка моторного отсека поднимается вперёд и открывает вид на двигатель V10, установленный продольно в базе. Наддува здесь нет, с рабочего объёма 5,2 литра снято больше 680 л.с., и все они отправляются на задние колёса через роботизированную семиступенчатую коробку с одним сцеплением.\r\n\r\nКлапанные крышки двигателя заклеены камуфляжной плёнкой, чтобы не выдавать происхождение силового агрегата. Впрочем, не так уж сложно догадаться, что это за мотор такой — 5.2 V10. В мире серийных двигателей такой всего один.",
+    "freeDelivery": false,
+    "is_limited": true,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": true,
+    "images": [
+      9,
+      10,
+      11
+    ],
+    "tags": []
+  }
+},
+{
+  "model": "products.product",
+  "pk": 6,
+  "fields": {
+    "category": 5,
+    "price": "800.00",
+    "count": 5,
+    "date": "2026-05-29T19:38:11.512Z",
+    "title": "Gloria",
+    "description": "4-х колесная с тентом",
+    "fullDescription": "4-х колесная с тентом",
+    "freeDelivery": false,
+    "is_limited": true,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": true,
+    "images": [
+      13
+    ],
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 7,
+  "fields": {
+    "category": 5,
+    "price": "300.00",
+    "count": 10,
+    "date": "2026-05-29T19:41:20.877Z",
+    "title": "Колесница сеновал",
+    "description": "Отличная рабочая 4-х колесная колесница",
+    "fullDescription": "Едет со скоростью тяги человека",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      14
+    ],
+    "tags": [
+      4
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 8,
+  "fields": {
+    "category": 6,
+    "price": "8690.00",
+    "count": 1,
+    "date": "2026-06-05T17:35:49.359Z",
+    "title": "Ferrari SF90",
+    "description": "Ferrari’s Charles Leclerc Adds Satin Black SF90 XX To Swelling Collection",
+    "fullDescription": "Ferrari lifted the veil on the SF90 XX in June last year. It’s the first road-legal car from the brand to feature the fabled XX badge and comes standard with a host of bespoke aerodynamic parts. This includes new ducts in the hood and a massive fixed rear wing. All up, the car delivers 1,169 lbs (530 kg) of downforce at 155 mph (240 km/h), quite a bit more than the 860 lbs (390 kg) delivered by the standard SF90 Stradale.",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      16
+    ],
+    "tags": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 9,
+  "fields": {
+    "category": 6,
+    "price": "9750.00",
+    "count": 3,
+    "date": "2026-06-05T17:41:14.544Z",
+    "title": "Ferrari SF90 XX Gibrid",
+    "description": "Невероятно мощный суперкар SF90 XX, который получил весьма агрессивный дизайн кузова с внушительных размеров антикрылом",
+    "fullDescription": "Для разгона с места до 200 км/час суперкару нужно 6,7 секунды, а максимальная скорость составляет 320 км/час. Дабы на такой скорости автомобилем можно было управлять, производитель реализовал достаточно стильный аэродинамический обвес кузова — есть множество воздуховодов и фиксированное антикрыло, которое прижимает автомобиль к земле на большой скорости.",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      17,
+      18
+    ],
+    "tags": [
+      1,
+      2
+    ]
+  }
+},
+{
+  "model": "products.product",
+  "pk": 10,
+  "fields": {
+    "category": 6,
+    "price": "5870.00",
+    "count": 3,
+    "date": "2026-06-05T17:46:00.722Z",
+    "title": "Ferrari SP48 Unica",
+    "description": "3,9-литровый турбированный V8 на 720 л.с. и 770 Нм",
+    "fullDescription": "Новинка получила крышу с характерной выпуклостью и новую крышку моторного отсека, которая лишилась стекла. Оформлены они в том же духе, что и передний бампер. Кроме того, изменены формы дверей и воздухозаборников в задних крыльях, а также диффузор. Наконец, SP48 Unica обзавелась уникальной оптикой.",
+    "freeDelivery": false,
+    "is_limited": false,
+    "sort_index": 0,
+    "purchase_count": 0,
+    "is_banner": false,
+    "images": [
+      19
+    ],
+    "tags": [
+      1
+    ]
+  }
+},
+{
+  "model": "products.review",
+  "pk": 1,
+  "fields": {
+    "product": 7,
+    "author": "Evgeniy",
+    "email": "es@cstmarket.ru",
+    "text": "вау класс!!!",
+    "rate": 5,
+    "date": "2026-06-01T14:30:23.830Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 2,
+  "fields": {
+    "product": 7,
+    "author": "Дыня",
+    "email": "3653444@bk.ru",
+    "text": "ываываыв",
+    "rate": 1,
+    "date": "2026-06-01T14:33:55.809Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 3,
+  "fields": {
+    "product": 7,
+    "author": "s@s.ru",
+    "email": "s@s.ru",
+    "text": "ВААААУ!",
+    "rate": 5,
+    "date": "2026-06-01T14:36:58.124Z"
+  }
+},
+{
+  "model": "products.review",
+  "pk": 4,
+  "fields": {
+    "product": 3,
+    "author": "Иван Петров",
+    "email": "ivan@petrov.ru",
+    "text": "Ого какая",
+    "rate": 5,
+    "date": "2026-06-05T18:09:03.221Z"
+  }
+},
+{
+  "model": "products.sale",
+  "pk": 1,
+  "fields": {
+    "product": 7,
+    "salePrice": "4500.00",
+    "dateFrom": "2026-05-01",
+    "dateTo": "2026-06-10"
+  }
+}
+]
