@@ -10,10 +10,25 @@ dependencies = [
     "django-filter>=25.2",
     "djangorestframework>=3.17.1",
     "drf-spectacular>=0.29.0",
+    "mypy>=2.1.0",
     "pillow>=12.2.0",
     "pydantic[email]>=2.13.4",
+    "ruff>=0.15.16",
     "setuptools>=82.0.1",
 ]
 
 [tool.uv.sources]
 diploma-frontend = { path = "diploma-frontend/dist/diploma-frontend-0.6.tar.gz" }
+
+[tool.ruff]
+exclude = [".venv", "migrations", "diploma-frontend"]
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "N", "W"]
+
+[tool.mypy]
+python_version = "3.12"
+exclude = [".venv", "migrations", "diploma-frontend"]
+ignore_missing_imports = true
+strict = false
