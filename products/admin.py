@@ -1,5 +1,6 @@
 from django.contrib import admin
-from .models import Category, Tag, Product, Review, Image, Sale
+
+from .models import Category, Image, Product, Review, Sale, Tag
 
 
 @admin.register(Category)

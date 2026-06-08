@@ -1,8 +1,4 @@
-import json
-import django_filters
-from .models import Product
 
-import json
 
 
 def filter_catalog_queryset(queryset, params):

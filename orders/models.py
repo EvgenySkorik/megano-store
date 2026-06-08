@@ -4,7 +4,6 @@ from products.models import Product
 from users.models import User
 
 
-
 class Order(models.Model):
     class DeliveryType(models.TextChoices):
         FREE = 'free', 'Обычная доставка'

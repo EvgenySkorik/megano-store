@@ -1,6 +1,5 @@
 from django.db import models
 
-
 # def image_upload_path(instance, filename):
 #     """
 #     Раскладывает картинки по папкам в зависимости от того,

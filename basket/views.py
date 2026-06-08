@@ -4,7 +4,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from basket.models import Basket
-from basket.serializers import BasketSerializer, BasketCreateSerializer, BasketDeleteSerializer
+from basket.serializers import BasketCreateSerializer, BasketDeleteSerializer, BasketSerializer
 from products.models import Product
 
 

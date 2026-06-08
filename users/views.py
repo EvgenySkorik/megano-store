@@ -1,15 +1,14 @@
 import json
 
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
-from rest_framework.parsers import JSONParser, MultiPartParser
-from rest_framework.permissions import IsAuthenticated, AllowAny
-from rest_framework.views import APIView
-from rest_framework.response import Response
 from drf_spectacular.utils import extend_schema
+from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.response import Response
+from rest_framework.views import APIView
 
 from basket.models import Basket
 from core.models import Image
-from users.serializers import SignUpSerializer, SignInSerializer, ProfileSerializer, PasswordSerializer
+from users.serializers import PasswordSerializer, ProfileSerializer, SignInSerializer, SignUpSerializer
 
 
 def parse_request_data(request):

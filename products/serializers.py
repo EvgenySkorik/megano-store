@@ -1,6 +1,6 @@
 from rest_framework import serializers
 
-from products.models import Category, Product, Tag, Review, Sale
+from products.models import Category, Product, Review, Sale, Tag
 from users.serializers import ImageSerializer
 
 

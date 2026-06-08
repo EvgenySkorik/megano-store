@@ -26,13 +26,16 @@ class SignInSerializer(serializers.Serializer):
     username = serializers.EmailField(source='email')
     password = serializers.CharField(write_only=True)
 
+
 class ImageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Image
         fields = ['src', 'alt']
 
+
 class ProfileSerializer(serializers.ModelSerializer):
     avatar = ImageSerializer(read_only=True)
+
     class Meta:
         model = User
         fields = ['fullName', 'email', 'phone', 'avatar']

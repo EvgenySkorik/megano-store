@@ -1,13 +1,13 @@
 from drf_spectacular.utils import extend_schema
-from rest_framework.generics import RetrieveAPIView, get_object_or_404, ListAPIView
-from rest_framework.permissions import AllowAny, IsAuthenticated
+from rest_framework.generics import get_object_or_404
+from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from basket.models import Basket
 from orders.models import Order, OrderItem
-from orders.serializers import OrderCreateSerializer, OrderDetailSerializer
-from orders.validations import validate_payment_number, process_payment
+from orders.serializers import OrderDetailSerializer
+from orders.validations import process_payment, validate_payment_number
 
 
 class OrderListView(APIView):

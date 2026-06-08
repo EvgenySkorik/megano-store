@@ -3,10 +3,10 @@ from rest_framework import status
 from rest_framework.test import APITestCase
 
 from basket.models import Basket
-from users.models import User
-from products.models import Product, Category
 from orders.models import Order, OrderItem
-from orders.validations import validate_payment_number, process_payment
+from orders.validations import process_payment, validate_payment_number
+from products.models import Category, Product
+from users.models import User
 
 
 class PaymentValidationTest(TestCase):
