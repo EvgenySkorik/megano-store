@@ -1,4 +1,5 @@
-from rest_framework.generics import get_object_or_404
+from django.shortcuts import get_object_or_404
+from drf_spectacular.utils import extend_schema
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -29,15 +30,16 @@ class BasketView(APIView):
                 .prefetch_related('product__images', 'product__tags')
             )
 
+    @extend_schema(tags=['basket'])
     def get(self, request):
         queryset = self._get_queryset(request)
         serializer = BasketSerializer(queryset, many=True)
         return Response(serializer.data, status=200)
 
+    @extend_schema(tags=['basket'])
     def post(self, request, *args, **kwargs):
         serializer = BasketCreateSerializer(data=request.data)
-        if not serializer.is_valid():
-            return Response(serializer.errors, status=400)
+        serializer.is_valid(raise_exception=True)
 
         product_id, count = serializer.validated_data['id'], serializer.validated_data['count']
 
@@ -65,10 +67,10 @@ class BasketView(APIView):
         serializer = BasketSerializer(queryset, many=True)
         return Response(serializer.data, status=201)
 
+    @extend_schema(tags=['basket'])
     def delete(self, request, *args, **kwargs):
         serializer = BasketDeleteSerializer(data=request.data)
-        if not serializer.is_valid():
-            return Response(serializer.errors, status=400)
+        serializer.is_valid(raise_exception=True)
 
         product_id, count = serializer.validated_data['id'], serializer.validated_data['count']
 
