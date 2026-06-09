@@ -1,5 +1,5 @@
 from drf_spectacular.utils import extend_schema
-from rest_framework.generics import get_object_or_404
+from django.shortcuts import get_object_or_404
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -88,8 +88,10 @@ class OrderDetailView(APIView):
         return Response({'orderId': order.id}, status=200)
 
 
-
 class PaymentView(APIView):
+    permission_classes = [AllowAny]
+
+    @extend_schema(tags=['payment'])
     def post(self, request, pk):
         order = get_object_or_404(Order, pk=pk)
         number = request.data.get('number', '')
@@ -101,4 +103,3 @@ class PaymentView(APIView):
         process_payment(order, number)
 
         return Response({'orderId': order.id, 'status': order.status}, status=200)
-
