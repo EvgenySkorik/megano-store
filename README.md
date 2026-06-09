@@ -17,7 +17,7 @@
 
 1. Клонируйте репозиторий:
 ```bash
-git clone <url-репозитория>
+git clone https://gitlab.skillbox.ru/evgenii_skorik/python_django_diploma
 cd python_django_diploma
 ```
 

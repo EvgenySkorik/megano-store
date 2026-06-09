@@ -1,9 +1,9 @@
 from datetime import date
 
-from django_filters.rest_framework import DjangoFilterBackend
+from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
 from rest_framework.filters import OrderingFilter
-from rest_framework.generics import ListAPIView, RetrieveAPIView, get_object_or_404
+from rest_framework.generics import ListAPIView, RetrieveAPIView
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
@@ -91,6 +91,7 @@ class ProductBannerView(ListAPIView):
 class ReviewCreateView(APIView):
     permission_classes = [AllowAny]
 
+    @extend_schema(tags=['product'])
     def post(self, request, pk):
         product = get_object_or_404(Product, pk=pk)
         if request.user.is_authenticated:
@@ -103,11 +104,10 @@ class ReviewCreateView(APIView):
             data = request.data
 
         serializer = ReviewSerializer(data=data)
-        if serializer.is_valid():
-            serializer.save(product=product)
-            reviews = product.reviews.all()
-            return Response(ReviewSerializer(reviews, many=True).data, status=200)
-        return Response(serializer.errors, status=500)
+        serializer.is_valid(raise_exception=True)
+        serializer.save(product=product)
+        reviews = product.reviews.all()
+        return Response(ReviewSerializer(reviews, many=True).data, status=200)
 
 
 class CatalogView(ListAPIView):
@@ -118,7 +118,7 @@ class CatalogView(ListAPIView):
         .all()
     )
     serializer_class = ProductShortSerializer
-    filter_backends = [DjangoFilterBackend, OrderingFilter]
+    filter_backends = [OrderingFilter]
     ordering_fields = ['rating', 'price', 'reviews', 'date']
     ordering = ['-date']
     pagination_class = CatalogPagination
@@ -132,6 +132,7 @@ class CatalogView(ListAPIView):
 class TagsView(APIView):
     permission_classes = [AllowAny]
 
+    @extend_schema(tags=['catalog'])
     def get(self, request):
         category_id = request.query_params.get('category')
         if category_id:
