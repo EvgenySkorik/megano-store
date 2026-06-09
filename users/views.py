@@ -31,12 +31,10 @@ class SignUpView(APIView):
     def post(self, request):
         data = parse_request_data(request)
         serializer = SignUpSerializer(data=data)
-
-        if serializer.is_valid():
-            user = serializer.save()
-            login(request, user)
-            return Response({'id': user.id, 'email': user.email}, status=200)
-        return Response(serializer.errors, status=500)
+        serializer.is_valid(raise_exception=True)
+        user = serializer.save()
+        login(request, user)
+        return Response({'id': user.id, 'email': user.email}, status=200)
 
 
 class SignInView(APIView):
@@ -45,31 +43,31 @@ class SignInView(APIView):
     @extend_schema(tags=['auth'])
     def post(self, request):
         serializer = SignInSerializer(data=parse_request_data(request))
+        serializer.is_valid(raise_exception=True)
 
-        if serializer.is_valid():
-            email = serializer.validated_data['email']
-            password = serializer.validated_data['password']
-            user = authenticate(request, email=email, password=password)
-            if user is not None:
-                old_key = request.session.session_key
-                login(request, user)
+        email = serializer.validated_data['email']
+        password = serializer.validated_data['password']
+        user = authenticate(request, email=email, password=password)
 
-                if old_key:
-                    guest_basket = Basket.objects.filter(guest_session_key=old_key)
-                    for item in guest_basket:
-                        existing = Basket.objects.filter(user=user, product=item.product).first()
-                        if existing:
-                            existing.count += item.count
-                            existing.save()
-                        else:
-                            item.user = user
-                            item.guest_session_key = None
-                            item.save()
-                return Response({'id': user.id, 'email': user.email}, status=200)
-            else:
-                return Response({'error': 'Неверный email или пароль'}, status=500)
+        if user is None:
+            return Response({'error': 'Неверный email или пароль'}, status=500)
 
-        return Response(serializer.errors, status=500)
+        old_key = request.session.session_key
+        login(request, user)
+
+        if old_key:
+            guest_basket = Basket.objects.filter(guest_session_key=old_key)
+            for item in guest_basket:
+                existing = Basket.objects.filter(user=user, product=item.product).first()
+                if existing:
+                    existing.count += item.count
+                    existing.save()
+                else:
+                    item.user = user
+                    item.guest_session_key = None
+                    item.save()
+
+        return Response({'id': user.id, 'email': user.email}, status=200)
 
 
 class SignOutView(APIView):
@@ -78,54 +76,55 @@ class SignOutView(APIView):
     @extend_schema(tags=['auth'])
     def post(self, request):
         logout(request)
-        return Response({'message': 'Вы вышли'}, status=200)
+        return Response(status=200)
 
 
 class ProfileView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(tags=['profile'])
     def get(self, request):
         serializer = ProfileSerializer(request.user)
         return Response(serializer.data)
 
+    @extend_schema(tags=['profile'])
     def post(self, request):
         serializer = ProfileSerializer(request.user, data=request.data, partial=True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=200)
-        return Response(serializer.errors, status=500)
+        serializer.is_valid(raise_exception=True)
+        serializer.save()
+        return Response(serializer.data)
 
 
 class PasswordChangeView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(tags=['profile'])
     def post(self, request):
         serializer = PasswordSerializer(data=request.data, context={'request': request})
-        if serializer.is_valid():
-            new_password = serializer.validated_data['newPassword']
-            request.user.set_password(new_password)
-            request.user.save()
-            update_session_auth_hash(request, request.user)
-
-            return Response({'message': 'Пароль изменён'}, status=200)
-        return Response(serializer.errors, status=500)
+        serializer.is_valid(raise_exception=True)
+        new_password = serializer.validated_data['newPassword']
+        request.user.set_password(new_password)
+        request.user.save()
+        update_session_auth_hash(request, request.user)
+        return Response(status=200)
 
 
 class AvatarChangeView(APIView):
     permission_classes = [IsAuthenticated]
 
+    @extend_schema(tags=['profile'])
     def post(self, request):
-        if request.FILES['avatar']:
-            avatar = request.FILES['avatar']
-            if avatar.size > 2 * 1024 * 1024:
-                return Response({'message': 'Файл слишком большой, нужно не более 2Мб'}, status=500)
+        if 'avatar' not in request.FILES:
+            return Response({'error': 'Файл не найден'}, status=400)
 
-            img = Image.objects.create(
-                src=avatar,
-                alt=f'Avatar for {request.user.fullName}',
-            )
+        avatar = request.FILES['avatar']
+        if avatar.size > 2 * 1024 * 1024:
+            return Response({'error': 'Файл слишком большой, максимум 2Мб'}, status=400)
 
-            request.user.avatar = img
-            request.user.save()
-            return Response(status=200)
-        return Response(status=500)
+        img = Image.objects.create(
+            src=avatar,
+            alt=f'Avatar for {request.user.fullName}',
+        )
+        request.user.avatar = img
+        request.user.save()
+        return Response(status=200)
