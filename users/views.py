@@ -8,6 +8,7 @@ from rest_framework.views import APIView
 
 from basket.models import Basket
 from core.models import Image
+from products.models import Product
 from users.serializers import PasswordSerializer, ProfileSerializer, SignInSerializer, SignUpSerializer
 
 
@@ -52,20 +53,25 @@ class SignInView(APIView):
         if user is None:
             return Response({'error': 'Неверный email или пароль'}, status=500)
 
-        old_key = request.session.session_key
+        session_basket = request.session.get('basket', {})
+
         login(request, user)
 
-        if old_key:
-            guest_basket = Basket.objects.filter(guest_session_key=old_key)
-            for item in guest_basket:
-                existing = Basket.objects.filter(user=user, product=item.product).first()
-                if existing:
-                    existing.count += item.count
-                    existing.save()
-                else:
-                    item.user = user
-                    item.guest_session_key = None
-                    item.save()
+        if session_basket:
+            for product_id, count in session_basket.items():
+                try:
+                    product = Product.objects.get(pk=int(product_id))
+                    existing = Basket.objects.filter(user=user, product=product).first()
+                    if existing:
+                        existing.count += count
+                        existing.save()
+                    else:
+                        Basket.objects.create(user=user, product=product, count=count)
+                except Product.DoesNotExist:
+                    pass
+
+            request.session['basket'] = {}
+            request.session.save()
 
         return Response({'id': user.id, 'email': user.email}, status=200)
 
@@ -120,6 +126,13 @@ class AvatarChangeView(APIView):
         avatar = request.FILES['avatar']
         if avatar.size > 2 * 1024 * 1024:
             return Response({'error': 'Файл слишком большой, максимум 2Мб'}, status=400)
+
+        if request.user.avatar:
+            old_image = request.user.avatar
+            request.user.avatar = None
+            request.user.save()
+            old_image.src.delete(save=False)
+            old_image.delete()
 
         img = Image.objects.create(
             src=avatar,
