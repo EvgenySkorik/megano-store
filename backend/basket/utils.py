@@ -1,5 +1,6 @@
-from .models import Basket
 from products.models import Product
+
+from .models import Basket
 
 
 def merge_basket_on_login(session_basket, user):

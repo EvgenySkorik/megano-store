@@ -87,13 +87,14 @@ mypy .
 
 ### Структура проекта
 ```
-├── apps/
-│   ├── basket/      # Корзина
-│   ├── orders/      # Заказы и оплата
-│   ├── products/    # Товары, категории, теги
-│   └── users/       # Пользователи
-├── config/          # Настройки Django
-├── fixtures/        # Фикстуры с тестовыми данными
-├── media/           # Загруженные файлы
-└── diploma-frontend/ # Фронтенд (Vue.js)
+├── backend/           # Django проект
+│   ├── config/        # Настройки, middleware
+│   ├── users/         # Пользователи
+│   ├── products/      # Товары, категории, теги, картинки
+│   ├── basket/        # Корзина
+│   ├── orders/        # Заказы, оплата
+│   └── fixtures/      # Тестовые данные
+├── diploma-frontend/  # Vue.js фронтенд
+├── docker-compose.yml
+└── README.md
 ```

@@ -1,8 +1,7 @@
-from rest_framework import status
-from rest_framework.test import APITestCase
-
 from basket.models import Basket
 from products.models import Category, Product
+from rest_framework import status
+from rest_framework.test import APITestCase
 from users.models import User
 
 

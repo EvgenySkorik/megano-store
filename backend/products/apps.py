@@ -6,4 +6,4 @@ class ProductsConfig(AppConfig):
     verbose_name = 'Товары'
 
     def ready(self):
-        import products.signals
+        pass

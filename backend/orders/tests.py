@@ -1,11 +1,10 @@
-from django.test import TestCase
-from rest_framework import status
-from rest_framework.test import APITestCase
-
 from basket.models import Basket
+from django.test import TestCase
 from orders.models import Order, OrderItem
 from orders.validations import process_payment, validate_payment_number
 from products.models import Category, Product
+from rest_framework import status
+from rest_framework.test import APITestCase
 from users.models import User
 
 

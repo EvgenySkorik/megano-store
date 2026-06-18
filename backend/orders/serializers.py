@@ -1,6 +1,5 @@
-from rest_framework import serializers
-
 from orders.models import Order, OrderItem
+from rest_framework import serializers
 from users.serializers import ImageSerializer
 
 

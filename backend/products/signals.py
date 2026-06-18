@@ -1,7 +1,7 @@
 from django.db.models.signals import pre_delete
 from django.dispatch import receiver
 
-from .models import Product, Category
+from .models import Category, Product
 
 
 @receiver(pre_delete, sender=Product)

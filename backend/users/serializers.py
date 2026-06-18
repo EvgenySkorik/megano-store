@@ -1,6 +1,5 @@
-from rest_framework import serializers
-
 from products.models import Image
+from rest_framework import serializers
 from users.models import User
 
 

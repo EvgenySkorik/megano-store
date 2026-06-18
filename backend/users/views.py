@@ -1,14 +1,13 @@
 import json
 
+from basket.utils import merge_basket_on_login
 from django.contrib.auth import authenticate, login, logout, update_session_auth_hash
 from drf_spectacular.utils import extend_schema
+from products.models import Image
 from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from products.models import Image
 from users.serializers import PasswordSerializer, ProfileSerializer, SignInSerializer, SignUpSerializer
-from basket.utils import merge_basket_on_login
 
 
 def parse_request_data(request):

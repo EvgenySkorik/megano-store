@@ -1,13 +1,12 @@
+from basket.models import Basket
+from basket.serializers import BasketCreateSerializer, BasketDeleteSerializer
 from django.shortcuts import get_object_or_404
 from drf_spectacular.utils import extend_schema
+from products.models import Product
+from products.serializers import ProductShortSerializer
 from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from rest_framework.views import APIView
-
-from basket.models import Basket
-from basket.serializers import BasketCreateSerializer, BasketDeleteSerializer, BasketSerializer
-from products.models import Product
-from products.serializers import ProductShortSerializer
 
 
 class BasketView(APIView):

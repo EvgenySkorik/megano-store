@@ -1,7 +1,4 @@
-# from django.conf import settings
-# from django.http import HttpResponsePermanentRedirect
-#
-#
+
 class AppendSlashMiddleware:
     def __init__(self, get_response):
         self.get_response = get_response

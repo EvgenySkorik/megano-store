@@ -1,7 +1,6 @@
-from rest_framework import serializers
-
 from basket.models import Basket
 from products.serializers import ProductShortSerializer
+from rest_framework import serializers
 
 
 class BasketSerializer(serializers.ModelSerializer):
