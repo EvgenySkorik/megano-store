@@ -3,6 +3,18 @@ from django.contrib import admin
 from .models import Category, Image, Product, Review, Sale, Tag
 
 
+class ProductImageInline(admin.TabularInline):
+    model = Product.images.through
+    extra = 1
+    verbose_name = 'Изображение'
+    verbose_name_plural = 'Изображения'
+
+
+class ProductTagInline(admin.TabularInline):
+    model = Product.tags.through
+    extra = 1
+
+
 @admin.register(Category)
 class CategoryAdmin(admin.ModelAdmin):
     list_display = ['title', 'parent']
@@ -21,6 +33,8 @@ class ProductAdmin(admin.ModelAdmin):
     list_filter = ['category', 'is_limited', 'is_banner', 'freeDelivery']
     search_fields = ['title', 'description']
     filter_horizontal = ['tags', 'images']
+    inlines = [ProductImageInline, ProductTagInline]
+    exclude = ('images', 'tags')
 
 
 @admin.register(Review)
