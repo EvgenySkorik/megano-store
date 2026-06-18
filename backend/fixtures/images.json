@@ -1,6 +1,6 @@
 [
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 1,
   "fields": {
     "src": "images/mclaren.jpg",
@@ -8,7 +8,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 2,
   "fields": {
     "src": "images/sportcars.png",
@@ -16,7 +16,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 3,
   "fields": {
     "src": "images/mclaren765lt.png",
@@ -24,7 +24,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 4,
   "fields": {
     "src": "images/porshes.png",
@@ -32,7 +32,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 5,
   "fields": {
     "src": "images/Porsche_911_GT3_R.png",
@@ -40,7 +40,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 6,
   "fields": {
     "src": "images/Porsche_Debuts_the_963_RSP.png",
@@ -48,7 +48,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 7,
   "fields": {
     "src": "images/Debuts2.png",
@@ -56,7 +56,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 8,
   "fields": {
     "src": "images/2026-05-29_22-30-17.png",
@@ -64,7 +64,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 9,
   "fields": {
     "src": "images/rocca.png",
@@ -72,7 +72,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 10,
   "fields": {
     "src": "images/roc2.png",
@@ -80,7 +80,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 11,
   "fields": {
     "src": "images/rocca2.png",
@@ -88,7 +88,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 12,
   "fields": {
     "src": "images/colesn.png",
@@ -96,7 +96,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 13,
   "fields": {
     "src": "images/2026-05-29_22-36-47.png",
@@ -104,7 +104,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 14,
   "fields": {
     "src": "images/2026-05-29_22-39-48.png",
@@ -112,7 +112,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 15,
   "fields": {
     "src": "images/leo.png",
@@ -120,7 +120,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 16,
   "fields": {
     "src": "images/ferrar.jpg",
@@ -128,7 +128,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 17,
   "fields": {
     "src": "images/ferrar_gibr.jpg",
@@ -136,7 +136,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 18,
   "fields": {
     "src": "images/ferrar_gibr2.jpg",
@@ -144,7 +144,7 @@
   }
 },
 {
-  "model": "core.image",
+  "model": "products.image",
   "pk": 19,
   "fields": {
     "src": "images/ferrar_stec.jpg",

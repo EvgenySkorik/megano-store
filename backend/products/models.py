@@ -1,7 +1,14 @@
 from django.core.validators import MaxValueValidator, MinValueValidator
 from django.db import models
 
-from core.models import Image
+
+class Image(models.Model):
+    src = models.ImageField(upload_to='images/')
+    alt = models.CharField(max_length=255, blank=True)
+
+    class Meta:
+        verbose_name = 'Изображение'
+        verbose_name_plural = 'Изображения'
 
 
 class Category(models.Model):

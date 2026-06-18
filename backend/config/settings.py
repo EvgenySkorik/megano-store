@@ -44,10 +44,8 @@ INSTALLED_APPS = [
     'frontend',
     'drf_spectacular',
     'django_filters',
-    'common',
 
     'users.apps.UsersConfig',
-    'core.apps.CoreConfig',
     'products.apps.ProductsConfig',
     'basket.apps.BasketConfig',
     'orders.apps.OrdersConfig',

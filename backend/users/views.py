@@ -7,8 +7,7 @@ from rest_framework.response import Response
 from rest_framework.views import APIView
 
 from basket.models import Basket
-from core.models import Image
-from products.models import Product
+from products.models import Product, Image
 from users.serializers import PasswordSerializer, ProfileSerializer, SignInSerializer, SignUpSerializer
 
 
