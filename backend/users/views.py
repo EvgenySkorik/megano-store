@@ -6,9 +6,9 @@ from rest_framework.permissions import AllowAny, IsAuthenticated
 from rest_framework.response import Response
 from rest_framework.views import APIView
 
-from basket.models import Basket
-from products.models import Product, Image
+from products.models import Image
 from users.serializers import PasswordSerializer, ProfileSerializer, SignInSerializer, SignUpSerializer
+from basket.utils import merge_basket_on_login
 
 
 def parse_request_data(request):
@@ -32,8 +32,15 @@ class SignUpView(APIView):
         data = parse_request_data(request)
         serializer = SignUpSerializer(data=data)
         serializer.is_valid(raise_exception=True)
+
+        session_basket = request.session.get('basket', {})
         user = serializer.save()
         login(request, user)
+
+        if session_basket:
+            merge_basket_on_login(session_basket, user)
+            request.session['basket'] = {}
+            request.session.save()
         return Response({'id': user.id, 'email': user.email}, status=200)
 
 
@@ -57,18 +64,7 @@ class SignInView(APIView):
         login(request, user)
 
         if session_basket:
-            for product_id, count in session_basket.items():
-                try:
-                    product = Product.objects.get(pk=int(product_id))
-                    existing = Basket.objects.filter(user=user, product=product).first()
-                    if existing:
-                        existing.count += count
-                        existing.save()
-                    else:
-                        Basket.objects.create(user=user, product=product, count=count)
-                except Product.DoesNotExist:
-                    pass
-
+            merge_basket_on_login(session_basket, user)
             request.session['basket'] = {}
             request.session.save()
 
