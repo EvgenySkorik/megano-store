@@ -19,6 +19,9 @@ createApp({
 			return cookieValue
 		},
 		postData(url, payload, headers = {}) {
+            if (!url.endsWith('/')) {
+                url += '/';
+            }
 			return axios
 				.post(url, payload, {
 					headers: {

@@ -1,0 +1,154 @@
+[
+{
+  "model": "products.image",
+  "pk": 1,
+  "fields": {
+    "src": "images/mclaren.jpg",
+    "alt": "Оранжевая, очень быстрая"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 2,
+  "fields": {
+    "src": "images/sportcars.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 3,
+  "fields": {
+    "src": "images/mclaren765lt.png",
+    "alt": "mclaren765lt"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 4,
+  "fields": {
+    "src": "images/porshes.png",
+    "alt": "Porshe"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 5,
+  "fields": {
+    "src": "images/Porsche_911_GT3_R.png",
+    "alt": "911 gtr"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 6,
+  "fields": {
+    "src": "images/Porsche_Debuts_the_963_RSP.png",
+    "alt": "Rps Debuts"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 7,
+  "fields": {
+    "src": "images/Debuts2.png",
+    "alt": "Deb2"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 8,
+  "fields": {
+    "src": "images/2026-05-29_22-30-17.png",
+    "alt": "ROCCA"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 9,
+  "fields": {
+    "src": "images/rocca.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 10,
+  "fields": {
+    "src": "images/roc2.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 11,
+  "fields": {
+    "src": "images/rocca2.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 12,
+  "fields": {
+    "src": "images/colesn.png",
+    "alt": "colesn"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 13,
+  "fields": {
+    "src": "images/2026-05-29_22-36-47.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 14,
+  "fields": {
+    "src": "images/2026-05-29_22-39-48.png",
+    "alt": ""
+  }
+},
+{
+  "model": "products.image",
+  "pk": 15,
+  "fields": {
+    "src": "images/leo.png",
+    "alt": "Avatar for "
+  }
+},
+{
+  "model": "products.image",
+  "pk": 16,
+  "fields": {
+    "src": "images/ferrar.jpg",
+    "alt": "ferrar"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 17,
+  "fields": {
+    "src": "images/ferrar_gibr.jpg",
+    "alt": "ferrar_gibr"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 18,
+  "fields": {
+    "src": "images/ferrar_gibr2.jpg",
+    "alt": "fer_g2"
+  }
+},
+{
+  "model": "products.image",
+  "pk": 19,
+  "fields": {
+    "src": "images/ferrar_stec.jpg",
+    "alt": "Fer_Ubica"
+  }
+}
+]
