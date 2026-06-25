@@ -11,4 +11,6 @@ RUN uv venv && uv sync --frozen
 
 COPY . .
 
+WORKDIR /app/backend
+
 EXPOSE 8000
